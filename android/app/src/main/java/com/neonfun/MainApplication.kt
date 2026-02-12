@@ -1,5 +1,7 @@
 package com.neonfun
 
+import com.facebook.react.common.assets.ReactFontManager
+
 import android.app.Application
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
@@ -22,6 +24,9 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    ReactFontManager.getInstance().addCustomFont(this, "SUSE", R.font.suse)
+    ReactFontManager.getInstance().addCustomFont(this, "Pacifico", R.font.pacifico)
+    ReactFontManager.getInstance().addCustomFont(this, "Gloria Hallelujah", R.font.gloria_hallelujah)
     loadReactNative(this)
   }
 }
